@@ -7,7 +7,7 @@ I'm a cybersecurity engineer with a background in offensive security and academi
 
 My current interests include vulnerability research, binary exploitation, malware analysis and AI security.
 
-[GitHub](https://github.com/Gv32) · [LinkedIn](https://www.linkedin.com/in/giovanni-drago-14632426b/)
+[GitHub](https://github.com/Gv32) · [LinkedIn](https://www.linkedin.com/in/giovanni-drago-14632426b/) · {{< cv-link >}}
 
 ## Experience
 
@@ -17,7 +17,7 @@ My current interests include vulnerability research, binary exploitation, malwar
 
 ## Certifications
 
-- **Junior Penetration Tester (eJPT)** — [INE](https://ine.com/security/certifications/ejpt-certification)
+- **[Junior Penetration Tester (eJPT)](https://certs.ine.com/55ebd691-65c1-44a2-ab83-cbfd0a99da23#acc.VWl7MQzw)** — [INE](https://ine.com/security/certifications/ejpt-certification)
 
 ## Education
 
