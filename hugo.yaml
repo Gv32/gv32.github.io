@@ -1,0 +1,51 @@
+baseURL: https://gv32.github.io/
+languageCode: en
+title: Giovanni Drago
+enableRobotsTXT: true
+timeZone: Europe/Rome
+taxonomies:
+  tag: tags
+permalinks:
+  blog: /blog/:slugorcontentbasename/
+  publications: /publications/:slugorcontentbasename/
+  projects: /projects/:slugorcontentbasename/
+outputs:
+  home: [HTML, RSS]
+  section: [HTML, RSS]
+  taxonomy: [HTML, RSS]
+  term: [HTML, RSS]
+markup:
+  goldmark:
+    parser:
+      wrapStandAloneImageWithinParagraph: false
+    renderer:
+      unsafe: false
+    extensions:
+      passthrough:
+        enable: true
+        delimiters:
+          block: [['\[', '\]'], ['$$', '$$']]
+          inline: [['\(', '\)']]
+  highlight:
+    noClasses: false
+    style: github
+params:
+  author: Giovanni Drago
+  description: "Giovanni Drago is a cybersecurity engineer and independent security researcher based in Turin, Italy."
+  social:
+    github: https://github.com/Gv32
+    linkedin: https://www.linkedin.com/in/giovanni-drago-14632426b/
+menus:
+  main:
+    - name: About
+      pageRef: /about
+      weight: 10
+    - name: Blog
+      pageRef: /blog
+      weight: 20
+    - name: Publications
+      pageRef: /publications
+      weight: 30
+    - name: Projects
+      pageRef: /projects
+      weight: 40

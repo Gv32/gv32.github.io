@@ -1,0 +1,24 @@
+{{ $p := .Params }}
+{{ with $p.authors }}
+  <p class="citation-authors">
+    {{- range $index, $author := . -}}
+      {{- if $index }}, {{ end -}}
+      {{- if eq $author site.Params.author }}<strong>{{ $author }}</strong>{{ else }}{{ $author }}{{ end -}}
+    {{- end -}}
+  </p>
+{{ end }}
+{{ if or $p.venue $p.year }}
+  <p class="entry-meta">{{ with $p.venue }}<cite>{{ . }}</cite>{{ end }}{{ with $p.year }}<span>{{ . }}</span>{{ end }}</p>
+{{ end }}
+{{ with (or .Description $p.abstract) }}<p>{{ . }}</p>{{ end }}
+{{ partial "content-tags.html" . }}
+{{ $pdf := or $p.pdf $p.paper }}
+{{ if or $p.doi $pdf $p.repository $p.materials }}
+  <ul class="record-links entry-meta">
+    {{ with $p.doi }}<li><a href="https://doi.org/{{ . }}">DOI</a></li>{{ end }}
+    {{ with $pdf }}<li><a href="{{ . }}">{{ if $p.pdf }}PDF{{ else }}Paper{{ end }}</a></li>{{ end }}
+    {{ with $p.repository }}<li><a href="{{ . }}">Repository</a></li>{{ end }}
+    {{ range $p.materials }}<li><a href="{{ .url }}">{{ .name }}</a></li>{{ end }}
+  </ul>
+{{ end }}
+{{ with $p.bibtex }}<details class="citation-bibtex"><summary>BibTeX</summary><pre><code>{{ . }}</code></pre></details>{{ end }}

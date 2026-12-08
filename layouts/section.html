@@ -1,0 +1,42 @@
+{{ define "main" }}
+{{ $pages := .RegularPages.ByPublishDate.Reverse }}
+<section class="prose">
+  <header class="page-heading"><h1>{{ .Title }}</h1></header>
+  {{ .Content }}
+  {{ if eq .Section "blog" }}
+    {{ if ge (len $pages) 6 }}
+      {{ $topics := slice }}
+      {{ range site.Taxonomies.tags.ByCount }}
+        {{ if ge (len (where .Pages "Section" "blog")) 2 }}{{ $topics = $topics | append .Page }}{{ end }}
+      {{ end }}
+      {{ if ge (len $topics) 2 }}
+        <nav class="archive-topics entry-meta" aria-label="Filter posts by topic">
+          <span>Topics</span>
+          <ul class="tag-list">{{ range $topics }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}</ul>
+        </nav>
+      {{ end }}
+    {{ end }}
+    {{ range $pages.GroupByPublishDate "2006" "desc" }}
+      <h2>{{ .Key }}</h2>
+      {{ partial "post-list.html" .Pages }}
+    {{ end }}
+  {{ else }}
+    {{ with $pages }}
+      <ul class="entry-list">
+        {{ range . }}
+        <li>
+          <a class="entry-title" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+          {{ if eq .Section "publications" }}
+            {{ partial "publication-meta.html" . }}
+          {{ else }}
+            {{ with .Description }}<p>{{ . }}</p>{{ end }}
+            {{ partial "content-tags.html" . }}
+            {{ partial "project-meta.html" . }}
+          {{ end }}
+        </li>
+        {{ end }}
+      </ul>
+    {{ end }}
+  {{ end }}
+</section>
+{{ end }}

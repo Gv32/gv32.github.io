@@ -1,0 +1,6 @@
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+# Local manuscript metadata pending disclosure authorisation.
+/content/publications/firewall-rule-redistribution.md

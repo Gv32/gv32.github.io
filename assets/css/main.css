@@ -1,0 +1,154 @@
+:root {
+  color-scheme: light dark;
+  --paper: #fbfaf7; --ink: #252b2d; --muted: #657174; --line: #dedfdb;
+  --accent: #087c80; --surface: #f0f2ef;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --measure: 47.5rem;
+  --section-space: 1.75rem;
+  --metadata-size: .8125rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #181818; --ink: #dedede; --muted: #a0a0a0; --line: #303030; --accent: #79b8c5; --surface: #222222; }
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); scrollbar-gutter: stable; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--mono); font-size: 1rem; line-height: 1.65; overflow-wrap: anywhere; }
+a { color: var(--accent); text-decoration-thickness: .08em; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: .13em; }
+a:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+.site-shell { width: min(100% - 2.5rem, var(--measure)); margin-inline: auto; min-height: 100vh; display: flex; flex-direction: column; }
+.skip-link { position: absolute; top: .5rem; left: .5rem; z-index: 3; padding: .5rem .75rem; background: var(--paper); transform: translateY(-160%); }
+.skip-link:focus { transform: none; }
+.site-header { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; padding: 1.75rem 0 1rem; border-bottom: 1px solid var(--line); }
+.site-name { color: var(--ink); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.nav-list, .footer-links { display: flex; flex-wrap: wrap; gap: .45rem 1.1rem; margin: 0; padding: 0; list-style: none; }
+.nav-list a { color: var(--muted); font-size: .875rem; text-decoration: none; }
+.nav-list a:hover, .nav-list a[aria-current] { color: var(--accent); }
+main { flex: 1; min-width: 0; padding-block: var(--section-space) 2.5rem; }
+h1, h2, h3, strong { font-weight: 600; }
+h1, h2, h3 { line-height: 1.3; }
+h1 { margin: 0 0 .85rem; font-size: 1.75rem; }
+h2 { margin: var(--section-space) 0 .65rem; font-size: 1.1875rem; }
+h3 { margin: 1.5rem 0 .55rem; font-size: 1.0625rem; }
+.prose p { margin: 0 0 1rem; }
+.prose ul:not([class]), .prose ol { margin: .4rem 0 1rem; padding-inline-start: 1.35em; }
+.prose ul:not([class]) { list-style-type: "- "; }
+.prose li + li { margin-top: .35rem; }
+.prose li em { color: var(--muted); font-size: var(--metadata-size); }
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/ibm-plex-mono-normal-400.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/ibm-plex-mono-normal-600.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/ibm-plex-mono-italic-400.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.prose blockquote { margin: 1.5rem 0; padding: .15rem 0 .15rem 1rem; border-left: 2px solid var(--accent); color: var(--muted); }
+.prose blockquote > :last-child { margin-bottom: 0; }
+.page-heading { margin-bottom: 1.15rem; }
+.page-heading h1 { margin-bottom: .5rem; }
+.page-description { color: var(--muted); }
+.home .page-heading { margin-bottom: 1.25rem; }
+.home .page-heading h1 { margin-bottom: .25rem; }
+.home .home-profile { margin: 0; color: var(--muted); font-size: .875rem; }
+.home > p { max-inline-size: 64ch; }
+.article-meta, .entry-meta, .site-footer { color: var(--muted); font-size: var(--metadata-size); }
+.article-meta, .entry-meta, .tag-list, .record-links {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .85rem;
+}
+.article-meta { margin-block: 0 var(--section-space); }
+.tag-list, .record-links { margin: 0; padding: 0; list-style: none; }
+.content-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: .35rem 0;
+  padding: 0;
+  list-style: none;
+  font: .75rem/1.4 var(--mono);
+}
+.prose .content-tags > li { margin: 0; min-width: 0; }
+.content-tags > li > a {
+  display: inline-block;
+  max-width: 100%;
+  padding: 3px 8px;
+  border: 1px solid var(--tag-border, var(--line));
+  border-radius: 4px;
+  background: var(--tag-background, var(--surface));
+  color: var(--accent);
+  text-decoration: none;
+}
+.content-tags a:hover { border-color: var(--accent); }
+@media (prefers-color-scheme: dark) {
+  .content-tags { --tag-background: #242424; --tag-border: #414141; }
+}
+.prose :is(.tag-list, .record-links) > li { margin: 0; }
+.entry-list { margin: 0; padding-inline-start: 1.35em; list-style-type: "- "; }
+.entry-list > li + li { margin-top: 1rem; }
+.entry-title { font-weight: 600; }
+.entry-list p { margin: 0; }
+.entry-list p.entry-meta { font-size: var(--metadata-size); }
+.entry-list .record-links { margin-top: .2rem; }
+.archive-topics { margin-top: .5rem; }
+.citation-bibtex { margin-top: .25rem; font-size: var(--metadata-size); }
+.citation-bibtex summary { cursor: pointer; color: var(--accent); }
+.citation-bibtex pre { width: auto; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 1.5rem; padding: 1.2rem 0 1.75rem; border-top: 1px solid var(--line); }
+.footer-links { gap: .4rem 1rem; }
+.footer-links a { color: var(--muted); }
+.toc { margin-block: var(--section-space); padding-inline-start: 1rem; border-inline-start: 1px solid var(--line); }
+.toc h2 { margin-top: 1rem; }
+.toc ul { padding-left: 1.2rem; }
+.table-scroll { max-width: 100%; margin: 1.5rem 0; overflow-x: auto; border: 1px solid var(--line); }
+.table-scroll table { width: 100%; border-collapse: collapse; }
+.table-scroll th, .table-scroll td { min-width: 7rem; padding: .45rem .65rem; border: 1px solid var(--line); text-align: left; }
+.code-scroll { max-width: 100%; margin-block: 1.5rem; overflow-x: auto; }
+pre { font-family: var(--mono); width: max-content; min-width: 100%; margin: 0; padding: 1rem; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); font-size: .88rem; line-height: 1.55; tab-size: 4; }
+code { font-family: var(--mono); }
+:not(pre) > code { padding: .12em .3em; border-radius: 3px; background: var(--surface); font-size: .9em; }
+.content-image { margin: 2rem 0; }
+.content-image img { display: block; max-width: 100%; height: auto; border-radius: 3px; }
+.content-image figcaption { margin-top: .5rem; color: var(--muted); font-size: var(--metadata-size); }
+@media (max-width: 600px) {
+  .site-shell { width: min(100% - 2rem, var(--measure)); }
+  .site-header { align-items: flex-start; flex-direction: column; gap: .6rem; padding-top: 1.4rem; }
+  .nav-list { gap: .35rem 1rem; }
+  main { padding-block: 1.75rem 2.25rem; }
+  .site-footer { align-items: flex-start; flex-direction: column; }
+}
+.nav-list a[aria-current] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+img { max-inline-size: 100%; block-size: auto; }
+.chroma { color: #24292f; background: #f6f8fa; }
+.chroma .c, .chroma .c1, .chroma .cm, .chroma .cp, .chroma .cs { color: #57606a; }
+.chroma .k, .chroma .kc, .chroma .kd, .chroma .kn, .chroma .kp, .chroma .kr, .chroma .kt { color: #8250df; }
+.chroma .s, .chroma .s1, .chroma .s2, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl { color: #0a3069; }
+.chroma .n, .chroma .na, .chroma .nb, .chroma .nc, .chroma .nf, .chroma .nt { color: #0550ae; }
+.chroma .m, .chroma .mi, .chroma .mf, .chroma .mh, .chroma .mo { color: #0550ae; }
+@media (prefers-color-scheme: dark) {
+  .chroma { color: #e6edf3; background: #202729; }
+  .chroma .c, .chroma .c1, .chroma .cm, .chroma .cp, .chroma .cs { color: #a4b0b0; }
+  .chroma .k, .chroma .kc, .chroma .kd, .chroma .kn, .chroma .kp, .chroma .kr, .chroma .kt { color: #d2a8ff; }
+  .chroma .s, .chroma .s1, .chroma .s2, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl { color: #a5d6ff; }
+  .chroma .n, .chroma .na, .chroma .nb, .chroma .nc, .chroma .nf, .chroma .nt { color: #79c0ff; }
+  .chroma .m, .chroma .mi, .chroma .mf, .chroma .mh, .chroma .mo { color: #79c0ff; }
+}
+
+.table-scroll .align-center { text-align: center; }
+.table-scroll .align-right { text-align: right; }

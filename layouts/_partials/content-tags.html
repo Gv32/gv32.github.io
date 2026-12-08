@@ -1,0 +1,7 @@
+{{- with .GetTerms "tags" }}
+  <ul class="content-tags" role="list" aria-label="Tags">
+    {{- range . }}
+      <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+    {{- end }}
+  </ul>
+{{- end }}

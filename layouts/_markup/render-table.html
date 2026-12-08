@@ -1,0 +1,26 @@
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0">
+  <table>
+    {{ with .THead }}
+    <thead>
+      {{ range . }}
+      <tr>
+        {{ range . }}
+        <th scope="col"{{ with .Alignment }} class="align-{{ . }}"{{ end }}>{{ .Text }}</th>
+        {{ end }}
+      </tr>
+      {{ end }}
+    </thead>
+    {{ end }}
+    {{ with .TBody }}
+    <tbody>
+      {{ range . }}
+      <tr>
+        {{ range . }}
+        <td{{ with .Alignment }} class="align-{{ . }}"{{ end }}>{{ .Text }}</td>
+        {{ end }}
+      </tr>
+      {{ end }}
+    </tbody>
+    {{ end }}
+  </table>
+</div>

@@ -1,0 +1,7 @@
+{{- $src := .Destination -}}
+{{- with .PageInner.Resources.Get .Destination -}}{{ $src = .RelPermalink }}{{- end -}}
+{{- if .IsBlock -}}
+<figure class="content-image"><img src="{{ $src }}" alt="{{ .PlainText }}" loading="lazy" decoding="async"{{ with .Title }} title="{{ . }}"{{ end }}>{{ with .Title }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>
+{{- else -}}
+<img src="{{ $src }}" alt="{{ .PlainText }}" loading="lazy" decoding="async"{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- end -}}

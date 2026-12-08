@@ -1,0 +1,19 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- $description := .Description | default .Site.Params.description -}}
+<meta name="description" content="{{ $description }}">
+{{- if and hugo.IsProduction (hasPrefix .Site.BaseURL "https://") }}
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{- end }}
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:title" content="{{ .Title }} | {{ .Site.Title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta name="twitter:card" content="summary">
+<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+{{- if (partial "published-pages.html" (.Site.GetPage "/blog")) }}
+<link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }}" href="{{ "blog/index.xml" | relURL }}">
+{{- end }}
+{{- $style := resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">

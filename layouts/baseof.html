@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="{{ .Site.Language.LanguageCode | default "en" }}">
+<head>{{ partial "head.html" . }}</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="site-name" href="{{ .Site.Home.RelPermalink }}">Giovanni Drago</a>
+      <nav aria-label="Main navigation"><ul class="nav-list">
+        {{- range .Site.Menus.main }}
+          {{- if or (not .Page) (not .Page.IsSection) (partial "published-pages.html" .Page) }}
+            <li><a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ else if $.HasMenuCurrent "main" . }} aria-current="location"{{ end }}>{{ .Name }}</a></li>
+          {{- end }}
+        {{- end }}
+      </ul></nav>
+    </header>
+    <main id="main" tabindex="-1">{{ block "main" . }}{{ end }}</main>
+    <footer class="site-footer">
+      <span>© {{ now.Year }} Giovanni Drago</span>
+      <nav aria-label="Social links"><ul class="footer-links">
+        <li><a href="{{ .Site.Params.social.github }}" rel="me">GitHub</a></li>
+        <li><a href="{{ .Site.Params.social.linkedin }}" rel="me">LinkedIn</a></li>
+        {{ if (partial "published-pages.html" (.Site.GetPage "/blog")) }}
+          <li><a href="{{ "blog/index.xml" | relURL }}">RSS</a></li>
+        {{ end }}
+      </ul></nav>
+    </footer>
+  </div>
+</body>
+</html>

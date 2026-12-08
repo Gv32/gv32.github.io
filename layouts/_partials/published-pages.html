@@ -1,0 +1,5 @@
+{{- $pages := slice -}}
+{{- with . -}}
+  {{- $pages = where (where .RegularPages "Draft" false) "PublishDate" "le" now -}}
+{{- end -}}
+{{- return $pages -}}

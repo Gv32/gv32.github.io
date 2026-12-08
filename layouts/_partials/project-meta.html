@@ -1,0 +1,12 @@
+{{ $p := .Params }}
+{{ with (or $p.technologies $p.languages) }}<p class="entry-meta">{{ delimit . ", " }}</p>{{ end }}
+{{ with $p.repository }}<p class="entry-meta"><a href="{{ . }}">{{ $p.repository_label | default "Repository" }}</a></p>{{ end }}
+{{ $related := slice }}
+{{ range $p.related_posts }}
+  {{ with site.GetPage (printf "/blog/%s" .) }}{{ $related = $related | append . }}{{ end }}
+{{ end }}
+{{ with $related }}
+  <div class="entry-meta"><span>Related posts</span>
+    <ul class="tag-list">{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}</ul>
+  </div>
+{{ end }}

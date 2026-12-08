@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{ $isAbout := eq .File.ContentBaseName "about" }}
+<article class="prose">
+  <header class="page-heading"><h1>{{ .Params.heading | default .Title }}</h1>
+  {{ with .Params.subtitle }}<p class="page-description">{{ . }}</p>{{ end }}
+  {{ if and (not $isAbout) (ne .Section "publications") }}{{ with .Description }}<p class="page-description">{{ . }}</p>{{ end }}{{ end }}
+  {{ if eq .Section "projects" }}{{ partial "content-tags.html" . }}{{ end }}</header>
+  {{ if eq .Section "blog" }}<div class="article-meta">
+    <span>By {{ .Params.author | default site.Params.author }}</span>
+    <time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format "January 2, 2006" }}</time>
+    {{ with .Lastmod }}{{ if .After $.PublishDate }}<span>Updated <time datetime="{{ .Format "2006-01-02" }}">{{ .Format "January 2, 2006" }}</time></span>{{ end }}{{ end }}
+    <span>{{ .ReadingTime }} min read</span>
+    {{ partial "content-tags.html" . }}
+  </div>{{ end }}
+  {{ if and .Params.toc .Fragments.Headings }}<div class="toc"><h2>On this page</h2>{{ .TableOfContents | replaceRE "<nav id=\"TableOfContents\">" "<nav id=\"TableOfContents\" aria-label=\"On this page\">" | safeHTML }}</div>{{ end }}
+  {{ if eq .Section "publications" }}{{ partial "publication-meta.html" . }}
+    {{ if and .Description .Params.abstract }}<h2>Abstract</h2><p>{{ .Params.abstract }}</p>{{ end }}
+  {{ end }}
+  {{ .Content }}
+  {{ if eq .Section "projects" }}{{ partial "project-meta.html" . }}{{ end }}
+</article>
+{{ end }}
